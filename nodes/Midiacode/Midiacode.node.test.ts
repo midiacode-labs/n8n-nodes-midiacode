@@ -515,4 +515,52 @@ describe('Midiacode Node', () => {
             });
         });
     });
+
+    describe('Additional Fields (MWD-1045 is_adult_content)', () => {
+        const findAdditionalFields = (node: Midiacode) =>
+            node.description.properties.find((p: INodeProperties) => p.name === 'additionalFields');
+
+        const findIsAdultOption = (node: Midiacode) =>
+            (findAdditionalFields(node)?.options as any[] | undefined)?.find(
+                (o: any) => o.name === 'isAdultContent',
+            );
+
+        it('should expose additionalFields collection for create and update only', () => {
+            const param = findAdditionalFields(midiacodeNode);
+            expect(param).toBeDefined();
+            expect(param?.type).toBe('collection');
+            expect(param?.default).toEqual({});
+            expect(param?.displayOptions?.show?.resource).toEqual(['content']);
+            expect(param?.displayOptions?.show?.operation).toEqual(['create', 'update']);
+        });
+
+        it('should define isAdultContent as a boolean defaulting to false', () => {
+            const option = findIsAdultOption(midiacodeNode);
+            expect(option).toBeDefined();
+            expect(option?.type).toBe('boolean');
+            expect(option?.default).toBe(false);
+            expect(option?.displayName).toBe('Is Adult Content');
+        });
+
+        it('should route isAdultContent to body property is_adult_content', () => {
+            const option = findIsAdultOption(midiacodeNode);
+            expect(option?.routing?.send?.type).toBe('body');
+            expect(option?.routing?.send?.property).toBe('is_adult_content');
+        });
+
+        it('should not send is_adult_content as a top-level body parameter', () => {
+            const topLevel = midiacodeNode.description.properties.filter(
+                (p: INodeProperties) => p.routing?.send?.property === 'is_adult_content',
+            );
+            expect(topLevel).toHaveLength(0);
+        });
+
+        it('should not expose isAdultContent for other operations', () => {
+            const param = findAdditionalFields(midiacodeNode);
+            const shown = param?.displayOptions?.show?.operation as string[];
+            expect(shown).not.toContain('get');
+            expect(shown).not.toContain('publish');
+            expect(shown).not.toContain('search');
+        });
+    });
 });

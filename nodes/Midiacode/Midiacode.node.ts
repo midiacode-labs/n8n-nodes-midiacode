@@ -613,6 +613,35 @@ export class Midiacode implements INodeType {
                     },
                 },
             },
+            {
+                displayName: 'Additional Fields',
+                name: 'additionalFields',
+                type: 'collection',
+                placeholder: 'Add Field',
+                default: {},
+                displayOptions: {
+                    show: {
+                        resource: ['content'],
+                        operation: ['create', 'update'],
+                    },
+                },
+                options: [
+                    {
+                        displayName: 'Is Adult Content',
+                        name: 'isAdultContent',
+                        type: 'boolean',
+                        default: false,
+                        description:
+                            'Whether the content is inappropriate for under-18s (nudity or sexual content, explicit violence, alcohol, tobacco, drugs or gambling, obscene language)',
+                        routing: {
+                            send: {
+                                type: 'body',
+                                property: 'is_adult_content',
+                            },
+                        },
+                    },
+                ],
+            },
 
             // ----------------------------------
             // Operation: Get, Update, Get Link, Update Link
