@@ -1,6 +1,7 @@
 import { INodeType, INodeTypeDescription } from 'n8n-workflow';
 
 import { prepareAssetUpload } from './AssetUpload';
+import { validatePushShortCode } from './PushNotification';
 
 // The geo API takes a calendar date (YYYY-MM-DD, workspace timezone); drop any time part.
 // $value is an ISO string from the picker, but an expression may yield a Luxon DateTime
@@ -215,6 +216,9 @@ export class Midiacode implements INodeType {
                                 method: 'POST',
                                 baseURL: 'https://account.midiacode.pt',
                                 url: '/public/push-notification/',
+                            },
+                            send: {
+                                preSend: [validatePushShortCode],
                             },
                         },
                     },
@@ -1097,7 +1101,8 @@ export class Midiacode implements INodeType {
                         operation: ['send'],
                     },
                 },
-                description: 'Content short code',
+                description:
+                    'Short code of the content to open (up to 10 letters or digits). Not a link. Leave empty to send no deep link.',
                 routing: {
                     send: {
                         type: 'body',
