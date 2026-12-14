@@ -9,7 +9,8 @@ export async function validatePushShortCode(
     requestOptions: IHttpRequestOptions,
 ): Promise<IHttpRequestOptions> {
     const body = requestOptions.body as Record<string, unknown>;
-    const shortCode = typeof body.short_code === 'string' ? body.short_code.trim() : body.short_code;
+    const raw = typeof body.short_code === 'number' ? String(body.short_code) : body.short_code;
+    const shortCode = typeof raw === 'string' ? raw.trim() : raw;
 
     if (shortCode === undefined || shortCode === null || shortCode === '') {
         delete body.short_code;
@@ -20,6 +21,7 @@ export async function validatePushShortCode(
             {
                 description:
                     'Use only the content short code (up to 10 letters or digits), not a link or free text.',
+                itemIndex: this.getItemIndex(),
             },
         );
     } else {
