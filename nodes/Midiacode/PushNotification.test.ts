@@ -15,6 +15,10 @@ describe('validatePushShortCode', () => {
         expect(((await run({ short_code: 123456 })).body as any).short_code).toBe('123456');
     });
 
+    it.each([NaN, Infinity, 1.5])('rejects the number %p', async (code) => {
+        await expect(run({ short_code: code })).rejects.toThrow('Invalid Short Code');
+    });
+
     it('reports the failing item index', async () => {
         await expect(run({ short_code: 'abc-123' })).rejects.toMatchObject({
             context: { itemIndex: 2 },

@@ -9,7 +9,7 @@ export async function validatePushShortCode(
     requestOptions: IHttpRequestOptions,
 ): Promise<IHttpRequestOptions> {
     const body = requestOptions.body as Record<string, unknown>;
-    const raw = typeof body.short_code === 'number' ? String(body.short_code) : body.short_code;
+    const raw = Number.isSafeInteger(body.short_code) ? String(body.short_code) : body.short_code;
     const shortCode = typeof raw === 'string' ? raw.trim() : raw;
 
     if (shortCode === undefined || shortCode === null || shortCode === '') {
