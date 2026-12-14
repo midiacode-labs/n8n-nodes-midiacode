@@ -632,7 +632,7 @@ export class Midiacode implements INodeType {
                         type: 'boolean',
                         default: false,
                         description:
-                            'Whether the content is inappropriate for under-18s (nudity or sexual content, explicit violence, alcohol, tobacco, drugs or gambling, obscene language)',
+                            'Whether the content is inappropriate for under-18s (nudity or sexual content, explicit violence, alcohol, tobacco, drugs or gambling, obscene language). Omitting this field keeps the stored value, while adding it and leaving it off sends false.',
                         routing: {
                             send: {
                                 type: 'body',
