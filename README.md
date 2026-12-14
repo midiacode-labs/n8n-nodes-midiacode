@@ -72,6 +72,8 @@ You need to set up the `midiacodeApi` credential.
 *   **GS1 AI**: GS1 Application Identifier (default: `01`).
 *   **Product EAN13**: EAN13 product code.
 *   **Product Variant**: Product variant.
+*   **Additional Fields** (Create and Update):
+    *   **Is Adult Content**: Whether the content is inappropriate for under-18s (nudity or sexual content, explicit violence, alcohol, tobacco, drugs or gambling, obscene language). Sent only when added; if omitted on create the content stays "not declared", and on update the current value is kept.
 
 ### Update Link
 
