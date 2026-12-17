@@ -13,7 +13,10 @@ describe('Midiacode Node', () => {
         it('should have correct node metadata', () => {
             expect(midiacodeNode.description.displayName).toBe('Midiacode');
             expect(midiacodeNode.description.name).toBe('midiacode');
-            expect(midiacodeNode.description.icon).toBe('file:midiacode.svg');
+            expect(midiacodeNode.description.icon).toEqual({
+                light: 'file:midiacode.svg',
+                dark: 'file:midiacode.dark.svg',
+            });
             expect(midiacodeNode.description.group).toContain('transform');
             expect(midiacodeNode.description.version).toBe(1);
         });

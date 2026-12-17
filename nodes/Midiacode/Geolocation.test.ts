@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { INodeProperties } from 'n8n-workflow';
+import { Expression, IDataObject, INodeProperties } from 'n8n-workflow';
 
 import { CALENDAR_DATE_EXPRESSION, Midiacode } from './Midiacode.node';
 
@@ -69,9 +69,11 @@ describe('Set Geolocation', () => {
 });
 
 describe('CALENDAR_DATE_EXPRESSION', () => {
-    // Evaluates the JS inside ={{ }} directly; n8n's engine is not exercised.
+    // Evaluates the expression with n8n's engine, without a workflow around it.
     const evaluate = (value: unknown) =>
-        new Function('$value', `return (${CALENDAR_DATE_EXPRESSION.slice(3, -2)});`)(value);
+        Expression.resolveWithoutWorkflow(CALENDAR_DATE_EXPRESSION.slice(1), {
+            $value: value,
+        } as IDataObject);
 
     it.each([
         ['an ISO string from the date picker', '2026-11-17T00:30:00', '2026-11-17'],

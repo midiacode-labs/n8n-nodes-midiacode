@@ -1,4 +1,4 @@
-import { INodeType, INodeTypeDescription } from 'n8n-workflow';
+import { INodeType, INodeTypeDescription, NodeConnectionTypes } from 'n8n-workflow';
 
 import { prepareAssetUpload } from './AssetUpload';
 import { validatePushShortCode } from './PushNotification';
@@ -13,7 +13,7 @@ export class Midiacode implements INodeType {
     description: INodeTypeDescription = {
         displayName: 'Midiacode',
         name: 'midiacode',
-        icon: 'file:midiacode.svg',
+        icon: { light: 'file:midiacode.svg', dark: 'file:midiacode.dark.svg' },
         group: ['transform'],
         version: 1,
         subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
@@ -21,8 +21,8 @@ export class Midiacode implements INodeType {
         defaults: {
             name: 'Midiacode',
         },
-        inputs: ['main'],
-        outputs: ['main'],
+        inputs: [NodeConnectionTypes.Main],
+        outputs: [NodeConnectionTypes.Main],
         usableAsTool: true,
         credentials: [
             {
