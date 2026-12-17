@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-17
+
+### Added
+- Content > Create and Update: optional Is Adult Content additional field. When omitted, new content stays "not declared" and updates keep the current value
+
 ### Fixed
 - Push Notification > Send: Short Code is validated (short code only, no links or free text) instead of reporting success for a push that never opens
 
